@@ -8,6 +8,7 @@
 <meta property="og:title" content="Zippit · Nunca fue tan fácil zippear un buen deal">
 <meta property="og:description" content="¿Vas a comprar un auto usado? Lo buscamos, cotizamos y negociamos por ti. 100% gratis. Súmate a la lista de espera.">
 <meta name="theme-color" content="#FF5A00">
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -78,6 +79,7 @@ input:focus-visible,select:focus-visible{border-color:var(--or);box-shadow:0 0 0
 .chips input:checked+span{background:var(--nv);color:var(--lm);border-color:var(--nv)}
 .chips input:focus-visible+span{border-color:var(--or)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);line-height:1.4}
+.consent a{color:var(--or);font-weight:600}
 .consent input{width:22px;height:22px;flex:none;accent-color:var(--or);margin-top:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#D93A00;font-size:13px;font-weight:600;margin-top:4px}
@@ -86,6 +88,32 @@ input:focus-visible,select:focus-visible{border-color:var(--or);box-shadow:0 0 0
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--nv)}
 .btn:focus-visible{outline:3px solid var(--lm);outline-offset:3px}
 .btn[disabled]{opacity:.6;cursor:wait}
+.win{background:#E6F8EC;border-radius:18px;padding:14px 16px;margin-bottom:16px;text-align:center}
+.conf{font-size:34px;line-height:1;animation:bob 2s ease-in-out infinite}
+.wint{font:900 22px/1.15 Rubik,sans-serif;color:#11663A;margin:6px 0 4px}
+.wins{margin:0;color:#2F5D45;font-size:15px}
+.skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font:600 15px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.whead{border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+.whead h2{font-size:clamp(28px,3vw,32px)!important;margin:6px 0 4px}
+.whead .sub{margin:0}
+.wtag{display:inline-block;background:var(--nv);color:var(--lm);font:800 12px/1 Rubik,sans-serif;padding:7px 10px;border-radius:999px}
+.q h2{font-size:clamp(21px,2.2vw,24px)!important;margin:0 0 2px}
+.qbar{height:8px;border-radius:99px;background:#F1E6DC;overflow:hidden;margin-bottom:12px}.qbar i{display:block;height:100%;width:20%;background:var(--or);border-radius:99px;transition:width .35s}
+.qtop{display:flex;justify-content:space-between;align-items:center;min-height:32px;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.back{background:none;border:0;color:var(--mut);font:700 14px Inter,sans-serif;cursor:pointer;padding:6px 0;visibility:hidden}
+.q{display:none;animation:qin .35s ease}.q.on{display:block}
+@keyframes qin{from{opacity:0;transform:translateX(24px)}}
+.q h2{font-size:clamp(26px,3vw,32px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.opts button{min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--cream);color:var(--ink);font:700 16px Rubik,Inter,sans-serif;cursor:pointer;text-align:left;padding:10px 16px;transition:transform .1s,border-color .1s}
+.opts button:hover{border-color:var(--or);transform:translateY(-2px)}
+.opts button.sel{background:var(--nv);color:var(--lm);border-color:var(--nv)}
+.opts button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:400px){.opts{grid-template-columns:minmax(0,1fr)}}
+.other{display:none;gap:10px;margin-top:12px}.other.on{display:grid}
+.btn.sm{min-height:50px;font-size:18px}
+.summary{display:inline-block;background:#E6F8EC;color:#11663A;font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px;margin:0 0 12px}
+#form .f{margin-top:4px}
 .fine{font-size:13px;color:var(--mut);text-align:center;margin:0}
 .ok{display:none;text-align:center;padding:10px 0}
 .ok .big{font-size:60px;line-height:1;animation:bob 2s ease-in-out infinite}
@@ -224,45 +252,60 @@ details p{margin:0 0 18px;color:var(--mut)}
       <section class="card" id="lista" aria-labelledby="ft">
         <span class="badge">¡Gratis! 🧡</span>
         <form id="form" class="f" novalidate>
-          <div>
-            <h2 id="ft">Súmate a la lista</h2>
-            <p class="sub">Autos usados. Te toma 30 segundos y te escribimos por WhatsApp cuando partamos.</p>
+          <div class="whead">
+            <span class="wtag">📋 Lista de espera · Muy pronto</span>
+            <h2>Súmate a la lista de espera</h2>
+            <p class="sub">Asegura tu lugar en 20 segundos. Los primeros de la lista parten antes. 100% gratis.</p>
           </div>
-          <div class="row2">
-            <div><label class="l" for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej: Camila" required><div class="err" id="e-nombre"></div></div>
-            <div><label class="l" for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><div class="err" id="e-whatsapp"></div></div>
-          </div>
+          <div><label class="l" for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej: Camila" required><div class="err" id="e-nombre"></div></div>
+          <div><label class="l" for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><div class="err" id="e-whatsapp"></div></div>
           <div><label class="l" for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.cl" required><div class="err" id="e-email"></div></div>
-          <div>
-            <span class="lg" id="lt">¿Qué tipo de auto buscas?</span>
-            <fieldset class="chips" aria-labelledby="lt" id="tipo"></fieldset><div class="err" id="e-tipo"></div>
-          </div>
-          <div class="row2">
-            <div><label class="l" for="presupuesto">Presupuesto</label><select id="presupuesto" name="presupuesto" required><option value="">Elige un rango</option><option>Hasta $8 millones</option><option>$8 a $12 millones</option><option>$12 a $16 millones</option><option>$16 a $20 millones</option><option>$20 a $25 millones</option><option>Más de $25 millones</option></select><div class="err" id="e-presupuesto"></div></div>
-            <div><label class="l" for="anio">Año del auto</label><select id="anio" name="anio"><option>Me da lo mismo</option><option>2023 o más nuevo</option><option>2020 a 2022</option><option>2017 a 2019</option><option>2016 o más antiguo</option></select></div>
-          </div>
-          <div class="row2">
-            <div><label class="l" for="modelo">Marca o modelo <span class="opt">(opcional)</span></label><input id="modelo" name="modelo" type="text" placeholder="Ej: Toyota RAV4"></div>
-            <div><label class="l" for="pago">¿Cómo pagarías?</label><select id="pago" name="pago"><option>Aún no sé</option><option>Contado</option><option>Crédito automotriz</option><option>Leasing</option></select></div>
-          </div>
-          <div>
-            <span class="lg" id="lp">¿Tienes un auto para dar en parte de pago?</span>
-            <fieldset class="chips" aria-labelledby="lp" id="partepago"></fieldset>
-          </div>
-          <div>
-            <span class="lg" id="lc">¿Cuándo quieres comprar?</span>
-            <fieldset class="chips" aria-labelledby="lc" id="cuando"></fieldset><div class="err" id="e-cuando"></div>
-          </div>
           <div class="hp" aria-hidden="true"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="consent"><input id="ok" type="checkbox" required><span>Acepto que Zippit me contacte por WhatsApp o correo para ayudarme a comprar mi auto. No compartimos tus datos con nadie sin tu permiso.</span></label>
+          <label class="consent"><input id="ok" type="checkbox" required><span>Tengo 18 años o más y acepto que Zippit me contacte por WhatsApp o correo para ayudarme a comprar mi auto. No compartimos tus datos con nadie sin tu permiso. <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
           <div class="err" id="e-ok"></div>
-          <button class="btn" id="go" type="submit">Súmame a la lista 🚀</button>
-          <p class="fine">100% gratis · Te avisamos apenas lancemos</p>
+          <button class="btn" id="go" type="submit">Asegurar mi lugar 🚀</button>
+          <p class="fine">100% gratis · Sin letra chica</p>
         </form>
+
+        <div id="quizwrap" style="display:none">
+          <div class="win">
+            <div class="conf" aria-hidden="true">🎉</div>
+            <p class="wint" id="wint">¡Tu lugar está asegurado!</p>
+            <p class="wins">Ahora cuéntanos qué buscas y partimos con tu auto desde el día 1. Te toma 30 segundos.</p>
+          </div>
+          <div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
+          <div class="qtop"><button class="back" id="back" type="button">← Volver</button><span id="qcount">1 de 4</span></div>
+          <div id="quiz">
+            <div class="q on">
+              <h2>¿Qué tipo de auto buscas? 🚗</h2>
+              <div class="opts" data-name="tipo"><button type="button">🚙 SUV</button><button type="button">🚗 Sedán</button><button type="button">🚘 Hatchback</button><button type="button">🛻 Camioneta</button><button type="button">🤷 Aún no sé</button></div>
+            </div>
+            <div class="q">
+              <h2>¿Cuánto quieres gastar? 💸</h2>
+              <p class="sub">Aproximado, para no mostrarte autos fuera de tu rango.</p>
+              <div class="opts" data-name="presupuesto"><button type="button">Hasta $8 millones</button><button type="button">$8 a $12 millones</button><button type="button">$12 a $16 millones</button><button type="button">$16 a $20 millones</button><button type="button">Más de $20 millones</button><button type="button">Prefiero no decir</button></div>
+            </div>
+            <div class="q">
+              <h2>¿Cuándo lo necesitas? ⏱️</h2>
+              <div class="opts" data-name="cuando"><button type="button">🔥 Este mes</button><button type="button">En 1 a 3 meses</button><button type="button">En más de 3 meses</button><button type="button">Solo estoy cotizando</button></div>
+            </div>
+            <div class="q">
+              <h2>¿Dónde y qué modelo? 📍</h2>
+              <p class="sub">Tu región, para buscar autos cerca tuyo, y hasta 2 modelos que te gusten.</p>
+              <div class="f">
+                <select id="regsel" aria-label="Elige tu región"><option value="">Elige tu región</option></select>
+                <div><label class="l" for="modelo">¿Qué marca y modelo te interesa?</label><input id="modelo" name="modelo" type="text" placeholder="Ej: Toyota RAV4" required><div class="err" id="e-modelo"></div></div>
+                <div><label class="l" for="modelo2">Segunda opción <span class="opt">(opcional)</span></label><input id="modelo2" name="modelo2" type="text" placeholder="Ej: Mazda CX-5"></div>
+                <button class="btn" id="fin" type="button">Listo, terminar 🎯</button>
+              </div>
+            </div>
+          </div>
+          <button class="skip" id="skip" type="button">Saltar y terminar</button>
+        </div>
         <div class="ok" id="done" role="status" aria-live="polite">
           <div class="big">🎉</div>
           <h2 id="okt">¡Estás en la lista!</h2>
-          <p id="okp">Te escribiremos por WhatsApp apenas partamos. Mientras, ¿conoces a alguien que esté buscando auto?</p>
+          <p id="okp">Te escribiremos por WhatsApp apenas partamos. ¿Conoces a alguien que esté buscando auto? Compártele tu link personal y sabremos que lo invitaste tú.</p>
           <div class="share">
             <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
             <button class="cp" id="cp" type="button">Copiar link</button>
@@ -413,7 +456,7 @@ details p{margin:0 0 18px;color:var(--mut)}
 <footer class="foot band">
   <div class="rb">zippit</div>
   <div class="sl">⚡ Nunca fue tan fácil zippear un buen deal</div>
-  <div>Síguenos en Instagram · contacto@zippit.cl</div>
+  <div>Síguenos en Instagram · contacto@zippit.cl · <a href="privacidad.html">Política de privacidad</a></div>
 </footer>
 
 <script>
@@ -425,9 +468,6 @@ const SCRIPT_URL = "";
 
 const $=id=>document.getElementById(id);
 const chips=(id,name,arr)=>{$(id).innerHTML=arr.map(v=>`<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join("")};
-chips("tipo","tipo",["SUV","Sedán","Hatchback","Camioneta","Otro"]);
-chips("cuando","cuando",["Este mes","En 1 a 3 meses","En más de 3 meses","Solo estoy cotizando"]);
-chips("partepago","partepago",["Sí","No"]);
 
 /* chat animado */
 const msgs=[...document.querySelectorAll("#screen .msg")],typing=$("typing");
@@ -447,49 +487,93 @@ function playChat(){
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){playChat();io.disconnect()}})},{threshold:.3});
 io.observe($("screen"));
 
-/* formulario */
+/* datos primero, luego quiz */
 const form=$("form");
-let utm="directo";
-try{const q=new URLSearchParams(location.search);utm=q.get("utm_source")||q.get("ref")||(document.referrer?new URL(document.referrer).hostname:"directo");}catch(e){}
-try{const d=JSON.parse(localStorage.getItem("zippit_wl")||"null");if(d){for(const k of ["nombre","whatsapp","email","modelo"])if(d[k])$(k).value=d[k];}}catch(e){}
-
+const qs=[...document.querySelectorAll("#quiz .q")];
+const ans={};let cur=0,base=null,sent=false;
+const REGIONES=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Región Metropolitana","O'Higgins","Maule","Ñuble","Biobío","Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
+$("regsel").innerHTML+=REGIONES.map(r=>`<option>${r}</option>`).join("");
+const clean=t=>t.replace(/^[^\wÁÉÍÓÚÑ$¿¡]+/u,"").trim();
+let utm="directo",invitadoPor="";
+try{const q=new URLSearchParams(location.search);invitadoPor=(q.get("ref")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12);utm=q.get("utm_source")||(invitadoPor?"referido":"")||(document.referrer?new URL(document.referrer).hostname:"directo");}catch(e){}
+/* código personal para invitar amigos: sale del WhatsApp, siempre el mismo para cada persona */
+const refCode=t=>{let h=7;for(const c of t.replace(/\D/g,""))h=(h*31+c.charCodeAt(0))%2176782336;return "Z"+h.toString(36).toUpperCase().padStart(6,"0")};
+try{const d=JSON.parse(localStorage.getItem("zippit_wl")||"null");if(d){for(const k of ["nombre","whatsapp","email"])if(d[k])$(k).value=d[k];}}catch(e){}
 const normPhone=v=>{let d=v.replace(/\D/g,"");if(d.startsWith("56"))d=d.slice(2);if(d.length===8)d="9"+d;return d.length===9&&d[0]==="9"?"+56 "+d[0]+" "+d.slice(1,5)+" "+d.slice(5):null};
 const setErr=(k,m)=>{$("e-"+k).textContent=m||""};
-const val=n=>{const r=form.querySelector(`input[name="${n}"]:checked`);return r?r.value:""};
 
-form.addEventListener("submit",async ev=>{
+function payload(){
+  return {...base,tipo:ans.tipo||"Sin respuesta",presupuesto:ans.presupuesto||"Sin respuesta",cuando:ans.cuando||"Sin respuesta",region:$("regsel").value||"Sin respuesta",modelo:$("modelo").value.trim(),modelo2:$("modelo2").value.trim(),perfil:Object.keys(ans).length+($("regsel").value||$("modelo").value.trim()?1:0)+" de 4"};
+}
+/* envía una sola vez: al terminar, al saltar o al cerrar la página */
+function sendOnce(beacon){
+  if(sent||!base)return Promise.resolve();sent=true;
+  const data=payload();
+  if(beacon&&navigator.sendBeacon){
+    if(LAUNCHLIST_URL)navigator.sendBeacon(LAUNCHLIST_URL,new URLSearchParams({...data,_channel:"html"}));
+    if(SCRIPT_URL)navigator.sendBeacon(SCRIPT_URL,new URLSearchParams(data));
+    return Promise.resolve();
+  }
+  const envios=[];
+  if(LAUNCHLIST_URL)envios.push(fetch(LAUNCHLIST_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Accept":"application/json"},body:new URLSearchParams({...data,_channel:"html"})}));
+  if(SCRIPT_URL)envios.push(fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams(data)}));
+  return Promise.all(envios).catch(()=>{sent=false});
+}
+addEventListener("pagehide",()=>sendOnce(true));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sendOnce(true)});
+
+form.addEventListener("submit",ev=>{
   ev.preventDefault();
-  ["nombre","whatsapp","email","tipo","presupuesto","cuando","ok"].forEach(k=>setErr(k));
+  ["nombre","whatsapp","email","ok"].forEach(k=>setErr(k));
   const nombre=$("nombre").value.trim(),tel=normPhone($("whatsapp").value),email=$("email").value.trim();
   let bad=false;
   if(nombre.length<2){setErr("nombre","Cuéntanos tu nombre");bad=true}
   if(!tel){setErr("whatsapp","Revisa tu número: +56 9 y 8 dígitos");bad=true}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setErr("email",email?"Revisa tu correo":"Déjanos tu correo");bad=true}
-  if(!val("tipo")){setErr("tipo","Elige un tipo de auto");bad=true}
-  if(!$("presupuesto").value){setErr("presupuesto","Elige un rango");bad=true}
-  if(!val("cuando")){setErr("cuando","Elige una opción");bad=true}
   if(!$("ok").checked){setErr("ok","Necesitamos tu permiso para contactarte");bad=true}
   if(bad){const f=form.querySelector(".err:not(:empty)");if(f)f.scrollIntoView({block:"center",behavior:"smooth"});return}
+  try{localStorage.setItem("zippit_wl",JSON.stringify({nombre,whatsapp:$("whatsapp").value,email}))}catch(e){}
   if($("empresa").value){showDone(nombre);return}
-  const data={email,nombre,whatsapp:tel,tipo:val("tipo"),anio:$("anio").value,modelo:$("modelo").value.trim(),presupuesto:$("presupuesto").value,pago:$("pago").value,partepago:val("partepago")||"Sin respuesta",cuando:val("cuando"),origen:utm};
-  try{localStorage.setItem("zippit_wl",JSON.stringify({nombre,whatsapp:$("whatsapp").value,email,modelo:data.modelo}))}catch(e){}
-  const b=$("go");b.disabled=true;b.textContent="Enviando…";
-  try{
-    const envios=[];
-    if(LAUNCHLIST_URL)envios.push(fetch(LAUNCHLIST_URL,{method:"POST",mode:"no-cors",headers:{"Accept":"application/json"},body:new URLSearchParams({...data,_channel:"html"})}));
-    if(SCRIPT_URL)envios.push(fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}));
-    await Promise.all(envios);
-    showDone(nombre);
-  }catch(e){
-    b.disabled=false;b.textContent="Súmame a la lista 🚀";
-    setErr("ok","No pudimos enviar tus datos. Revisa tu conexión e inténtalo de nuevo.");
-  }
+  base={email,nombre,whatsapp:tel,origen:utm,codigo:refCode(tel),invitado_por:invitadoPor};
+  form.style.display="none";$("quizwrap").style.display="block";
+  $("wint").textContent="¡Tu lugar está asegurado, "+nombre.split(" ")[0]+"!";
+  $("lista").scrollIntoView({block:"start",behavior:"smooth"});
+  setTimeout(()=>{if(!sent)sendOnce(false)},180000);
 });
 
+function go(i){
+  qs[cur].classList.remove("on");cur=i;qs[cur].classList.add("on");
+  $("qfill").style.width=((cur+1)/qs.length*100)+"%";
+  $("qcount").textContent=(cur+1)+" de "+qs.length;
+  $("back").style.visibility=cur>0?"visible":"hidden";
+}
+document.querySelectorAll(".opts").forEach(g=>{
+  g.addEventListener("click",e=>{
+    const btn=e.target.closest("button");if(!btn)return;
+    g.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));btn.classList.add("sel");
+    ans[g.dataset.name]=clean(btn.textContent);
+    setTimeout(()=>go(cur+1),220);
+  });
+});
+$("back").addEventListener("click",()=>{if(cur>0)go(cur-1)});
+async function finish(e){
+  const skipping=e&&e.currentTarget&&e.currentTarget.id==="skip";
+  if(!skipping){
+    setErr("modelo");
+    if($("modelo").value.trim().length<2){setErr("modelo","Cuéntanos al menos un modelo (ej: Toyota RAV4)");$("modelo").focus();return}
+  }
+  const b=$("fin");b.disabled=true;b.textContent="Enviando…";
+  await sendOnce(false);showDone(base.nombre);
+}
+$("fin").addEventListener("click",finish);
+$("modelo").addEventListener("input",()=>setErr("modelo"));
+$("skip").addEventListener("click",finish);
+
 function showDone(nombre){
-  form.style.display="none";$("done").style.display="block";
+  form.style.display="none";$("quizwrap").style.display="none";$("done").style.display="block";
   $("okt").textContent="¡Estás en la lista, "+nombre.split(" ")[0]+"!";
-  const link=location.origin&&location.origin!=="null"?location.origin+location.pathname:"";
+  const page=location.origin&&location.origin!=="null"?location.origin+location.pathname:"";
+  const link=page&&base?page+"?ref="+base.codigo:page;
   $("wa").href="https://wa.me/?text="+encodeURIComponent("¿Vas a comprar un auto usado? 🚗 Zippit lo busca, cotiza y negocia por ti, gratis. Súmate a la lista de espera: "+link);
   $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("cp").textContent="¡Link copiado!"}catch(e){$("cp").textContent=link||"Copia el link de esta página"}};
   $("done").scrollIntoView({block:"center",behavior:"smooth"});
