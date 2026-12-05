@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zippit · El auto te busca a ti</title>
+<meta name="description" content="¿Vas a comprar un auto usado? Zippit lo busca, cotiza y negocia por ti. 100% gratis. Súmate a la lista de espera.">
+<meta property="og:title" content="Zippit · Nunca fue tan fácil zippear un buen deal">
+<meta property="og:description" content="¿Vas a comprar un auto usado? Lo buscamos, cotizamos y negociamos por ti. 100% gratis. Súmate a la lista de espera.">
+<meta name="theme-color" content="#FF5A00">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF5A00;--nv:#14213D;--lm:#D7FF3A;--pk:#FF5C8A;--yl:#FFD36B;--tq:#2EC4B6;--cream:#FFF6EE;--ink:#14213D;--mut:#5B6478;--line:#EADFD4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.rb{font-family:Rubik,Inter,sans-serif;letter-spacing:-.02em}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px);position:relative;overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.sec-h{font-size:clamp(32px,4.6vw,54px);line-height:1;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.sec-p{font-size:clamp(17px,1.6vw,20px);margin:0 0 28px;max-width:36em}
+.tag{display:inline-block;background:var(--nv);color:var(--lm);font:800 13px/1 Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:999px;margin-bottom:14px}
+/* stickers */
+.st{position:absolute;pointer-events:none;z-index:0}
+.burst{width:90px;height:90px;background:var(--c,#FF5A00);clip-path:polygon(50% 0,61% 32%,95% 20%,72% 47%,100% 66%,64% 66%,62% 100%,48% 72%,24% 96%,30% 62%,0 58%,30% 42%,10% 16%,40% 28%);animation:spin 14s linear infinite}
+.dot{width:var(--s,160px);height:var(--s,160px);border-radius:50%;background:var(--c,#FF5C8A)}
+.ring{width:var(--s,90px);height:var(--s,90px);border-radius:50%;border:12px solid var(--c,#14213D)}
+.zig{width:120px;height:24px;background:linear-gradient(135deg,transparent 33%,var(--c,#2EC4B6) 33% 66%,transparent 66%) 0 0/24px 24px repeat-x}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ticker */
+.ticker{background:var(--nv);color:var(--lm);overflow:hidden;white-space:nowrap;font:800 15px/1 Rubik,sans-serif;padding:12px 0}
+.ticker div{display:inline-block;animation:tick 32s linear infinite;padding-left:100%}
+.ticker span{margin:0 18px}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* hero */
+.hero{background:var(--or);color:#fff}
+.top{display:flex;align-items:center;gap:12px}
+.top .name{font:800 30px/1 Rubik,sans-serif;letter-spacing:-.03em}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--nv);color:var(--lm);font:800 14px/1 Rubik,sans-serif;padding:10px 16px;border-radius:999px;margin-left:auto}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--lm);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(44px,7vw,86px);line-height:.95;margin:0 0 20px;font-weight:900;text-wrap:balance}
+.hero h1 .z{display:inline-block;background:var(--nv);color:var(--lm);padding:.02em .22em .1em;border-radius:.18em;transform:rotate(-2deg);margin-top:.1em}
+.lead{font-size:clamp(18px,1.7vw,21px);max-width:32em;margin:0 0 24px;color:#FFF4EC}
+.lead b{color:#fff;background:rgba(20,33,61,.25);padding:0 .25em;border-radius:6px}
+.perks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px}
+.perks b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--lm);color:var(--nv);display:grid;place-items:center;font:800 17px Rubik,sans-serif}
+.slogan-st{display:inline-block;background:var(--lm);color:var(--nv);font:900 clamp(20px,2.2vw,26px)/1.1 Rubik,sans-serif;padding:14px 20px;border-radius:18px;transform:rotate(-2deg);box-shadow:6px 6px 0 var(--nv);--r:-2deg;animation:bob 4s ease-in-out infinite}
+.counter{margin-top:26px;display:flex;align-items:center;gap:12px;font-weight:600;color:#FFF4EC}
+.faces{display:flex}.faces span{width:34px;height:34px;border-radius:50%;border:3px solid var(--or);margin-left:-10px;display:grid;place-items:center;font-size:17px}
+.faces span:first-child{margin-left:0}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.hero .burst{display:none}}
+@media(max-width:520px){.pill{font-size:12px;padding:8px 12px}}
+
+/* form card */
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:14px 14px 0 var(--nv);position:relative}
+.card .badge{position:absolute;top:-18px;right:20px;background:var(--pk);color:#fff;font:800 14px/1 Rubik,sans-serif;padding:10px 14px;border-radius:999px;transform:rotate(4deg);box-shadow:3px 3px 0 var(--nv)}
+.card h2{font-size:30px;line-height:1.05;margin:0 0 4px;font-weight:900}
+.card .sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.f{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+label.l,.lg{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.opt{font-weight:500;color:var(--mut)}
+input[type=text],input[type=tel],input[type=email],select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;outline:none}
+input:focus-visible,select:focus-visible{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,90,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#FFF1E6;border:2px solid transparent;font-weight:600;font-size:15px;cursor:pointer;user-select:none;transition:transform .1s}
+.chips span:hover{transform:translateY(-2px)}
+.chips input:checked+span{background:var(--nv);color:var(--lm);border-color:var(--nv)}
+.chips input:focus-visible+span{border-color:var(--or)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);line-height:1.4}
+.consent input{width:22px;height:22px;flex:none;accent-color:var(--or);margin-top:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#D93A00;font-size:13px;font-weight:600;margin-top:4px}
+.btn{width:100%;min-height:58px;border:0;border-radius:18px;background:var(--or);color:#fff;font:800 21px Rubik,sans-serif;cursor:pointer;box-shadow:0 6px 0 var(--nv);transition:transform .08s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--nv)}
+.btn:focus-visible{outline:3px solid var(--lm);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.fine{font-size:13px;color:var(--mut);text-align:center;margin:0}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok .big{font-size:60px;line-height:1;animation:bob 2s ease-in-out infinite}
+.ok h2{margin:10px 0 6px}
+.ok p{color:var(--mut);margin:0 0 18px}
+.share{display:grid;gap:10px}
+.share a,.share button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;font:800 17px Rubik,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.wa{background:#25D366;color:#073B1C}
+.cp{background:#FFF1E6;color:var(--ink)}
+
+/* chat section */
+.chat-sec{background:var(--pk);color:#fff}
+.chat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.chat-grid{grid-template-columns:minmax(0,1fr)}}
+.chat-sec .sec-h span{color:var(--lm)}
+.bul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.bul li{display:flex;gap:14px;align-items:center;font:700 19px/1.25 Rubik,sans-serif}
+.bul li b{flex:none;width:44px;height:44px;border-radius:14px;background:var(--nv);color:var(--lm);display:grid;place-items:center;font-size:20px}
+.phone{background:var(--nv);border-radius:40px;padding:12px;box-shadow:12px 12px 0 rgba(20,33,61,.35);max-width:360px;margin:0 auto;width:100%}
+.phone .bar{display:flex;align-items:center;gap:10px;color:#fff;padding:10px 12px 14px}
+.phone .bar svg{width:34px;height:34px}
+.phone .bar small{display:block;color:var(--lm);font-size:11px;font-weight:600}
+.screen{background:#FFF6EE;border-radius:30px;padding:16px 12px;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.msg{max-width:84%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.35;color:var(--ink);background:#fff;box-shadow:0 1px 0 var(--line);opacity:0;transform:translateY(10px) scale(.96)}
+.msg.me{align-self:flex-end;background:var(--nv);color:#fff;border-bottom-right-radius:4px}
+.msg.zp{align-self:flex-start;border-bottom-left-radius:4px}
+.msg.show{opacity:1;transform:none;transition:all .35s cubic-bezier(.2,.9,.3,1.3)}
+.msg .op{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-top:1px dashed var(--line);padding-top:5px;margin-top:5px}
+.msg .op b{color:var(--or)}
+.msg.win{background:var(--or);color:#fff}
+.msg.win .p{font:900 30px/1 Rubik,sans-serif;display:block;margin:4px 0}
+.msg.win small{opacity:.85;font-size:11px}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:12px 14px;display:none;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--or);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.ilu{font-size:11px;color:var(--mut);text-align:center;margin-top:4px}
+
+/* boleta */
+.bol-sec{background:var(--yl)}
+.bols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.bols{grid-template-columns:minmax(0,1fr)}}
+.bol{background:#fff;border-radius:6px 6px 0 0;padding:26px 24px 34px;font:500 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:10px 10px 0 var(--nv);position:relative;transform:rotate(-1.5deg)}
+.bol.good{transform:rotate(1.5deg)}
+.bol::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(-45deg,transparent 10px,#fff 0) 0 0/20px 14px repeat-x,linear-gradient(45deg,transparent 10px,#fff 0) 0 0/20px 14px repeat-x}
+.bol h3{font:800 20px/1.1 Rubik,sans-serif;text-align:center;margin:0 0 2px}
+.bol .no{text-align:center;color:var(--mut);font-size:12px;margin-bottom:14px}
+.bol .ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #DDD}
+.bol .tot{display:flex;justify-content:space-between;font:900 24px/1 Rubik,sans-serif;margin-top:16px;padding-top:14px;border-top:2px solid var(--ink)}
+.bol .tot.bad{color:#B9B2AA}
+.bol.good .tot span:last-child{color:var(--or)}
+.bol .stamp{position:absolute;right:-14px;top:-26px;background:#fff;font:900 30px/1 Rubik,sans-serif;color:#1F9D55;border:4px solid #1F9D55;border-radius:10px;padding:4px 10px;transform:rotate(-12deg);opacity:.9}
+.bol .stamp.r{color:#D93A00;border-color:#D93A00}
+.bol-lab{font:900 26px/1 Rubik,sans-serif;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+
+/* race */
+.race-sec{background:var(--tq);color:var(--nv)}
+.race{background:var(--nv);border-radius:28px;padding:22px;display:grid;gap:18px;box-shadow:10px 10px 0 rgba(20,33,61,.3)}
+.lane{position:relative;height:64px;border-radius:16px;background:#26375C;overflow:hidden}
+.lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.35)}
+.lane .fin{position:absolute;right:0;top:0;bottom:0;width:22px;background:repeating-conic-gradient(#fff 0 25%,#14213D 0 50%) 0 0/11px 11px}
+.lane .lb{position:absolute;left:12px;top:6px;font:800 12px/1 Rubik,sans-serif;color:#fff;background:rgba(0,0,0,.25);padding:4px 8px;border-radius:999px;z-index:2}
+.car{position:absolute;top:18px;left:8px;font-size:36px;line-height:1;transform:scaleX(-1)}
+.lane.slow .car{animation:slow 9s ease-in-out infinite}
+.lane.fast .car{animation:fast 9s cubic-bezier(.6,0,.2,1) infinite}
+.lane .st2{position:absolute;right:34px;top:22px;font:700 13px/1 Rubik,sans-serif;color:var(--lm);z-index:2}
+@keyframes slow{0%{left:8px}70%{left:30%}100%{left:42%}}
+@keyframes fast{0%{left:8px}30%{left:calc(100% - 80px)}100%{left:calc(100% - 80px)}}
+.race-out{text-align:center;color:#fff;font:900 clamp(22px,3vw,30px)/1.1 Rubik,sans-serif}
+.race-out span{background:var(--yl);color:var(--nv);padding:4px 12px;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+
+/* videos */
+.vid-sec{background:var(--nv);color:#fff}
+.vid-sec .sec-h span{color:var(--lm)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.vids{grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.vids figure{scroll-snap-align:start}}
+.vids figure{margin:0}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;display:block;border:4px solid var(--lm)}
+.vids figcaption{font:700 16px/1.3 Rubik,sans-serif;margin-top:10px}
+.vids figcaption small{display:block;color:#B9C2D6;font:500 13px Inter,sans-serif}
+
+/* how */
+.how-sec{background:var(--lm)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:#fff;border-radius:24px;padding:26px;box-shadow:8px 8px 0 var(--nv);border:3px solid var(--nv)}
+.step:nth-child(2){transform:rotate(1deg)}.step:nth-child(3){transform:rotate(-1deg)}
+.step .n{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--or);color:#fff;font:900 26px Rubik,sans-serif;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:23px;line-height:1.1;font-weight:800}
+.step p{margin:0;color:var(--mut)}
+
+/* slogan band */
+.big-sl{background:var(--or);color:#fff;text-align:center}
+.big-sl h2{font-size:clamp(40px,8vw,104px);line-height:.95;margin:0;font-weight:900;text-wrap:balance}
+.big-sl h2 span{color:var(--nv);background:var(--lm);padding:0 .15em;border-radius:.15em;display:inline-block;transform:rotate(-2deg)}
+.big-sl p{font:700 20px Rubik,sans-serif;margin:22px 0 28px;color:#FFF4EC}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border-radius:18px;background:var(--nv);color:var(--lm);font:800 21px Rubik,sans-serif;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cta:hover{transform:translateY(-2px)}
+
+/* faq */
+.faq .wrap{max-width:820px}
+details{background:#fff;border:3px solid var(--nv);border-radius:18px;padding:0 20px;margin-bottom:12px;box-shadow:5px 5px 0 var(--nv)}
+summary{cursor:pointer;list-style:none;font:800 19px/1.3 Rubik,sans-serif;padding:18px 28px 18px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:12px;font-size:28px;color:var(--or)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut)}
+.foot{background:var(--nv);color:#C9D2E6;text-align:center;font-size:14px}
+.foot .rb{color:#fff;font-size:24px;font-weight:800;margin-bottom:6px}
+.foot .sl{color:var(--lm);font:700 17px Rubik,sans-serif;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div><span>🔎 37 h buscando auto</span><span>🗂️ 14 pestañas abiertas</span><span>☕ 11 cafés de ansiedad</span><span>🤔 ∞ “¿será buen precio?”</span><span>📞 9 llamadas para cotizar</span><span>🧡 Con Zippit: $0 y 1 minuto</span><span>⚡ Nunca fue tan fácil zippear un buen deal</span></div></div>
+
+<header class="hero band">
+  <span class="st dot" style="--s:520px;--c:#FF7A33;right:-170px;top:-200px"></span>
+  <span class="st dot" style="--s:260px;--c:#FF8B4D;left:-110px;bottom:-120px"></span>
+  <span class="st burst" style="--c:#D7FF3A;right:44%;top:120px;width:70px;height:70px"></span>
+  <span class="st ring" style="--c:#14213D;left:46%;bottom:40px;--s:70px"></span>
+  <div class="wrap">
+    <div class="top"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#FF5A00"></rect><polygon points="26,26 94,26 94,42 50,78 94,78 94,94 26,94 26,78 70,42 26,42" fill="#FFFFFF"></polygon><rect x="27.20" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 29.00 36.50)"></rect><rect x="32.80" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 34.60 31.50)"></rect><rect x="38.40" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 40.20 36.50)"></rect><rect x="44.00" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 45.80 31.50)"></rect><rect x="49.60" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 51.40 36.50)"></rect><rect x="55.20" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 57.00 31.50)"></rect><rect x="60.80" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 62.60 36.50)"></rect><rect x="66.40" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 68.20 31.50)"></rect><rect x="72.00" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 73.80 36.50)"></rect><rect x="77.60" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 79.40 31.50)"></rect><rect x="82.61" y="33.01" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 84.41 36.81)"></rect><rect x="81.44" y="40.43" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 83.24 44.23)"></rect><rect x="73.94" y="40.10" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 75.74 43.90)"></rect><rect x="72.77" y="47.52" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 74.57 51.32)"></rect><rect x="65.27" y="47.19" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 67.07 50.99)"></rect><rect x="64.10" y="54.61" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 65.90 58.41)"></rect><rect x="56.60" y="54.28" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 58.40 58.08)"></rect><rect x="55.43" y="61.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 57.23 65.50)"></rect><rect x="47.93" y="61.37" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 49.73 65.17)"></rect><rect x="46.76" y="68.78" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 48.56 72.58)"></rect><rect x="39.26" y="68.46" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 41.06 72.26)"></rect><rect x="38.09" y="75.87" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 39.89 79.67)"></rect><rect x="33.90" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 35.70 88.50)"></rect><rect x="39.50" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 41.30 83.50)"></rect><rect x="45.10" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 46.90 88.50)"></rect><rect x="50.70" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 52.50 83.50)"></rect><rect x="56.30" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 58.10 88.50)"></rect><rect x="61.90" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 63.70 83.50)"></rect><rect x="67.50" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 69.30 88.50)"></rect><rect x="73.10" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 74.90 83.50)"></rect><rect x="80" y="78.5" width="18" height="15" rx="4" fill="#1A1A1A"></rect><rect x="84.5" y="88" width="9" height="20" rx="4.5" fill="#1A1A1A"></rect><circle cx="89" cy="102" r="2.4" fill="#FF5A00"></circle></svg><span class="name">zippit</span><span class="pill"><i></i>MUY PRONTO</span></div>
+    <div class="grid">
+      <div>
+        <h1>Ya no buscas auto. <span class="z">El auto te busca a ti.</span></h1>
+        <p class="lead">¿Vas a comprar un auto <b>usado</b>? Nos dices qué auto buscas y nosotros lo buscamos, lo cotizamos y negociamos el precio por ti. Los primeros de la lista parten antes.</p>
+        <ul class="perks">
+          <li><b>✓</b>Buscamos tu auto usado por ti</li>
+          <li><b>✓</b>Cotizamos y negociamos el precio</li>
+          <li><b>✓</b>100% gratis para ti</li>
+        </ul>
+        <div class="slogan-st">⚡ Nunca fue tan fácil zippear un buen deal.</div>
+        <div class="counter"><div class="faces"><span style="background:#D7FF3A">😎</span><span style="background:#FFD36B">🤩</span><span style="background:#FF5C8A">🥳</span><span style="background:#2EC4B6">🚗</span></div>Súmate antes del lanzamiento y parte entre los primeros.</div>
+      </div>
+
+      <section class="card" id="lista" aria-labelledby="ft">
+        <span class="badge">¡Gratis! 🧡</span>
+        <form id="form" class="f" novalidate>
+          <div>
+            <h2 id="ft">Súmate a la lista</h2>
+            <p class="sub">Autos usados. Te toma 30 segundos y te escribimos por WhatsApp cuando partamos.</p>
+          </div>
+          <div class="row2">
+            <div><label class="l" for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej: Camila" required><div class="err" id="e-nombre"></div></div>
+            <div><label class="l" for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><div class="err" id="e-whatsapp"></div></div>
+          </div>
+          <div><label class="l" for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.cl" required><div class="err" id="e-email"></div></div>
+          <div>
+            <span class="lg" id="lt">¿Qué tipo de auto buscas?</span>
+            <fieldset class="chips" aria-labelledby="lt" id="tipo"></fieldset><div class="err" id="e-tipo"></div>
+          </div>
+          <div class="row2">
+            <div><label class="l" for="presupuesto">Presupuesto</label><select id="presupuesto" name="presupuesto" required><option value="">Elige un rango</option><option>Hasta $8 millones</option><option>$8 a $12 millones</option><option>$12 a $16 millones</option><option>$16 a $20 millones</option><option>$20 a $25 millones</option><option>Más de $25 millones</option></select><div class="err" id="e-presupuesto"></div></div>
+            <div><label class="l" for="anio">Año del auto</label><select id="anio" name="anio"><option>Me da lo mismo</option><option>2023 o más nuevo</option><option>2020 a 2022</option><option>2017 a 2019</option><option>2016 o más antiguo</option></select></div>
+          </div>
+          <div class="row2">
+            <div><label class="l" for="modelo">Marca o modelo <span class="opt">(opcional)</span></label><input id="modelo" name="modelo" type="text" placeholder="Ej: Toyota RAV4"></div>
+            <div><label class="l" for="pago">¿Cómo pagarías?</label><select id="pago" name="pago"><option>Aún no sé</option><option>Contado</option><option>Crédito automotriz</option><option>Leasing</option></select></div>
+          </div>
+          <div>
+            <span class="lg" id="lp">¿Tienes un auto para dar en parte de pago?</span>
+            <fieldset class="chips" aria-labelledby="lp" id="partepago"></fieldset>
+          </div>
+          <div>
+            <span class="lg" id="lc">¿Cuándo quieres comprar?</span>
+            <fieldset class="chips" aria-labelledby="lc" id="cuando"></fieldset><div class="err" id="e-cuando"></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent"><input id="ok" type="checkbox" required><span>Acepto que Zippit me contacte por WhatsApp o correo para ayudarme a comprar mi auto. No compartimos tus datos con nadie sin tu permiso.</span></label>
+          <div class="err" id="e-ok"></div>
+          <button class="btn" id="go" type="submit">Súmame a la lista 🚀</button>
+          <p class="fine">100% gratis · Te avisamos apenas lancemos</p>
+        </form>
+        <div class="ok" id="done" role="status" aria-live="polite">
+          <div class="big">🎉</div>
+          <h2 id="okt">¡Estás en la lista!</h2>
+          <p id="okp">Te escribiremos por WhatsApp apenas partamos. Mientras, ¿conoces a alguien que esté buscando auto?</p>
+          <div class="share">
+            <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+            <button class="cp" id="cp" type="button">Copiar link</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<section class="chat-sec band">
+  <span class="st burst" style="--c:#FF5A00;left:4%;top:40px"></span>
+  <span class="st dot" style="--s:200px;--c:#FFD36B;right:-60px;bottom:-70px"></span>
+  <span class="st zig" style="--c:#14213D;left:40%;bottom:40px"></span>
+  <div class="wrap chat-grid">
+    <div>
+      <span class="tag">Así se ve en 2027 👀</span>
+      <h2 class="sec-h">Comprar auto ahora es <span>un chat.</span></h2>
+      <p class="sec-p">Sin pestañas, sin llamadas, sin regatear tú. Le escribes a Zippit y listo.</p>
+      <ul class="bul">
+        <li><b>💬</b>Nos dices qué auto buscas</li>
+        <li><b>🔎</b>Te llegan opciones reales</li>
+        <li><b>🤝</b>Negociamos el precio por ti</li>
+        <li><b>✅</b>¡Deal zippeado!</li>
+      </ul>
+    </div>
+    <div class="phone" aria-label="Ejemplo de conversación con Zippit">
+      <div class="bar"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#FF5A00"></rect><polygon points="26,26 94,26 94,42 50,78 94,78 94,94 26,94 26,78 70,42 26,42" fill="#FFFFFF"></polygon><rect x="27.20" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 29.00 36.50)"></rect><rect x="32.80" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 34.60 31.50)"></rect><rect x="38.40" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 40.20 36.50)"></rect><rect x="44.00" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 45.80 31.50)"></rect><rect x="49.60" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 51.40 36.50)"></rect><rect x="55.20" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 57.00 31.50)"></rect><rect x="60.80" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 62.60 36.50)"></rect><rect x="66.40" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 68.20 31.50)"></rect><rect x="72.00" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 73.80 36.50)"></rect><rect x="77.60" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 79.40 31.50)"></rect><rect x="82.61" y="33.01" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 84.41 36.81)"></rect><rect x="81.44" y="40.43" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 83.24 44.23)"></rect><rect x="73.94" y="40.10" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 75.74 43.90)"></rect><rect x="72.77" y="47.52" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 74.57 51.32)"></rect><rect x="65.27" y="47.19" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 67.07 50.99)"></rect><rect x="64.10" y="54.61" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 65.90 58.41)"></rect><rect x="56.60" y="54.28" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 58.40 58.08)"></rect><rect x="55.43" y="61.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 57.23 65.50)"></rect><rect x="47.93" y="61.37" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 49.73 65.17)"></rect><rect x="46.76" y="68.78" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 48.56 72.58)"></rect><rect x="39.26" y="68.46" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 41.06 72.26)"></rect><rect x="38.09" y="75.87" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 39.89 79.67)"></rect><rect x="33.90" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 35.70 88.50)"></rect><rect x="39.50" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 41.30 83.50)"></rect><rect x="45.10" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 46.90 88.50)"></rect><rect x="50.70" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 52.50 83.50)"></rect><rect x="56.30" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 58.10 88.50)"></rect><rect x="61.90" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 63.70 83.50)"></rect><rect x="67.50" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 69.30 88.50)"></rect><rect x="73.10" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 74.90 83.50)"></rect><rect x="80" y="78.5" width="18" height="15" rx="4" fill="#1A1A1A"></rect><rect x="84.5" y="88" width="9" height="20" rx="4.5" fill="#1A1A1A"></rect><circle cx="89" cy="102" r="2.4" fill="#FF5A00"></circle></svg><div><b>Zippit</b><small>● en línea</small></div></div>
+      <div class="screen" id="screen">
+        <div class="msg me">¡Hola! Busco un SUV 2021, hasta $16 millones 🙏</div>
+        <div class="msg zp">¡Listo! Lo buscamos por ti 🔎</div>
+        <div class="msg zp"><b>Encontramos 3 opciones ✅</b>
+          <div class="op"><span>Opción 1 · 2021 · 28.000 km</span><b>$15.790.000</b></div>
+          <div class="op"><span>Opción 2 · 2021 · 24.000 km</span><b>$15.990.000</b></div>
+          <div class="op"><span>Opción 3 · 2020 · 31.000 km</span><b>$15.490.000</b></div></div>
+        <div class="msg me">Me tinca la 2 😍</div>
+        <div class="msg zp">Dale, negociamos por ti 🤝</div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+        <div class="msg zp win">✅ ¡Logrado! Precio zippeado:<span class="p">$15.290.000</span><small>antes $15.990.000 · ahorraste $700.000</small></div>
+        <div class="msg me">¿¿Y cuánto les debo?? 😅</div>
+        <div class="msg zp">Nada. Es 100% gratis 🧡</div>
+        <div class="ilu">Ejemplo ilustrativo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bol-sec band">
+  <span class="st burst" style="--c:#FF5C8A;right:6%;top:30px"></span>
+  <span class="st ring" style="--c:#FF5A00;left:-30px;bottom:30px;--s:110px"></span>
+  <div class="wrap">
+    <span class="tag">La boleta del estrés 🧾</span>
+    <h2 class="sec-h">Lo que de verdad te cuesta comprar auto solo</h2>
+    <p class="sec-p">¿Con qué boleta te quedas?</p>
+    <div class="bols">
+      <div>
+        <p class="bol-lab">😩 Tú solo</p>
+        <div class="bol">
+          <h3>COMPRAR AUTO SOLO</h3><div class="no">Boleta N° 2026 · Tu paciencia</div>
+          <div class="ln"><span>Horas buscando</span><span>37 h</span></div>
+          <div class="ln"><span>Pestañas abiertas</span><span>14</span></div>
+          <div class="ln"><span>Llamadas para cotizar</span><span>9</span></div>
+          <div class="ln"><span>Cafés de ansiedad ☕</span><span>11</span></div>
+          <div class="ln"><span>Opiniones del cuñado</span><span>23</span></div>
+          <div class="ln"><span>“¿Será buen precio?”</span><span>∞</span></div>
+          <div class="tot bad"><span>TOTAL</span><span>AGOTADO 😮‍💨</span></div>
+                  </div>
+      </div>
+      <div>
+        <p class="bol-lab">😎 Con Zippit</p>
+        <div class="bol good">
+          <h3>zippit</h3><div class="no">Boleta N° 2027 · El auto te busca a ti</div>
+          <div class="ln"><span>Buscar autos</span><span>Zippit ✓</span></div>
+          <div class="ln"><span>Cotizar</span><span>Zippit ✓</span></div>
+          <div class="ln"><span>Negociar</span><span>Zippit ✓</span></div>
+          <div class="ln"><span>Tu tiempo</span><span>1 min</span></div>
+          <div class="tot"><span>TOTAL</span><span>$0</span></div>
+          <span class="stamp">GRATIS ✓</span>
+        </div>
+      </div>
+    </div>
+    <p class="ilu" style="margin-top:28px;color:var(--nv)">Las horas y pestañas son humor… pero seguro te suenan 😅</p>
+  </div>
+</section>
+
+<section class="race-sec band">
+  <span class="st burst" style="--c:#FFD36B;left:5%;top:30px"></span>
+  <div class="wrap">
+    <span class="tag">La carrera 🏁</span>
+    <h2 class="sec-h">¿Quién llega primero a su auto?</h2>
+    <p class="sec-p">Con Zippit buscas, cotizas y negocias de una. Tú solo… sigues en la primera pestaña.</p>
+    <div class="race" aria-label="Animación: con Zippit llegas antes a tu auto">
+      <div class="lane slow"><span class="lb">😩 Tú solo</span><span class="car">🚙</span><span class="st2">buscando avisos… ⏳</span><span class="fin"></span></div>
+      <div class="lane fast"><span class="lb">😎 Con Zippit</span><span class="car">🏎️</span><span class="fin"></span></div>
+      <div class="race-out"><span>🏆 ¡Llegaste primero!</span> y al mejor precio 💸</div>
+    </div>
+  </div>
+</section>
+
+<section class="vid-sec band">
+  <span class="st dot" style="--s:240px;--c:#FF5A00;right:-90px;top:-90px"></span>
+  <div class="wrap">
+    <span class="tag">Mira la serie 🎬</span>
+    <h2 class="sec-h">Comprar auto nunca fue <span>tan fácil.</span></h2>
+    <p class="sec-p">Dale play. Y si te reíste, compártelo con quien esté buscando auto.</p>
+    <div class="vids">
+      <figure><video src="videos/dia2.mp4" poster="videos/dia2.jpg" controls playsinline preload="none"></video><figcaption>Así se ve comprar auto en 2027<small>Un chat y listo</small></figcaption></figure>
+      <figure><video src="videos/dia3.mp4" poster="videos/dia3.jpg" controls playsinline preload="none"></video><figcaption>Tú solo vs con Zippit<small>¿Quién llega primero?</small></figcaption></figure>
+      <figure><video src="videos/dia7.mp4" poster="videos/dia7.jpg" controls playsinline preload="none"></video><figcaption>Recalculando… Ruta Zippit<small>Llegas en minutos</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="how-sec band">
+  <span class="st burst" style="--c:#FF5A00;right:5%;top:40px"></span>
+  <div class="wrap">
+    <span class="tag">Así de fácil 🙌</span>
+    <h2 class="sec-h">3 pasos y el auto te busca a ti</h2>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><h3>Nos dices qué auto quieres</h3><p>Tipo, modelo, año, presupuesto y cuándo lo necesitas. Eso es todo.</p></li>
+      <li class="step"><span class="n">2</span><h3>Buscamos y negociamos</h3><p>Buscamos opciones de autos usados, cotizamos y conversamos el precio por ti. Tú sigues con tu vida.</p></li>
+      <li class="step"><span class="n">3</span><h3>Te traemos el deal listo</h3><p>Te mostramos las mejores opciones y tú decides.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="big-sl band">
+  <span class="st burst" style="--c:#D7FF3A;left:6%;top:30px;width:110px;height:110px"></span>
+  <span class="st burst" style="--c:#FF5C8A;right:8%;bottom:30px"></span>
+  <span class="st ring" style="--c:#14213D;right:4%;top:24px"></span>
+  <div class="wrap">
+    <h2>Nunca fue tan fácil <span>zippear</span> un buen deal.</h2>
+    <p>Llegada estimada de Zippit: MUY PRONTO 🧭</p>
+    <a class="cta" href="#lista">Súmame a la lista 🚀</a>
+  </div>
+</section>
+
+<section class="faq band"><div class="wrap">
+  <span class="tag">Preguntas 🤔</span>
+  <h2 class="sec-h">Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto me cuesta?</summary><p>Nada. Zippit es 100% gratis para ti.</p></details>
+  <details><summary>¿Qué autos buscan?</summary><p>Autos usados de todos los tipos: SUV, sedán, hatchback y camionetas. Cuéntanos qué marca, modelo o año te interesa y lo buscamos por ti.</p></details>
+  <details><summary>¿Cuándo parten?</summary><p>Muy pronto. Vamos a partir con un grupo acotado de personas, en el orden de la lista de espera, para darle a cada uno buena atención.</p></details>
+  <details><summary>¿Tengo que comprar sí o sí?</summary><p>No. Te mostramos las opciones y el precio que conseguimos, y tú decides.</p></details>
+  <details><summary>¿Qué hacen con mis datos?</summary><p>Los usamos solo para contactarte y ayudarte con tu compra. No los compartimos con nadie sin tu permiso, y puedes pedir que los borremos cuando quieras.</p></details>
+</div></section>
+
+<footer class="foot band">
+  <div class="rb">zippit</div>
+  <div class="sl">⚡ Nunca fue tan fácil zippear un buen deal</div>
+  <div>Síguenos en Instagram · contacto@zippit.cl</div>
+</footer>
+
+<script>
+{
+// Los inscritos se guardan en LaunchList (formulario frm_8q2vfuyt98m2).
+const LAUNCHLIST_URL = "https://embed.getlaunchlist.com/f/frm_8q2vfuyt98m2/submit";
+// Opcional: copia en Google Sheets (URL de Apps Script).
+const SCRIPT_URL = "";
+
+const $=id=>document.getElementById(id);
+const chips=(id,name,arr)=>{$(id).innerHTML=arr.map(v=>`<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join("")};
+chips("tipo","tipo",["SUV","Sedán","Hatchback","Camioneta","Otro"]);
+chips("cuando","cuando",["Este mes","En 1 a 3 meses","En más de 3 meses","Solo estoy cotizando"]);
+chips("partepago","partepago",["Sí","No"]);
+
+/* chat animado */
+const msgs=[...document.querySelectorAll("#screen .msg")],typing=$("typing");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timers=[];
+function playChat(){
+  timers.forEach(clearTimeout);timers=[];
+  msgs.forEach(m=>m.classList.remove("show"));typing.style.display="none";
+  if(reduce){msgs.forEach(m=>m.classList.add("show"));return}
+  let t=400;
+  msgs.forEach((m,i)=>{
+    if(m.classList.contains("win")){timers.push(setTimeout(()=>typing.style.display="flex",t));t+=1600;timers.push(setTimeout(()=>typing.style.display="none",t))}
+    timers.push(setTimeout(()=>m.classList.add("show"),t));t+=1100;
+  });
+  timers.push(setTimeout(playChat,t+3500));
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){playChat();io.disconnect()}})},{threshold:.3});
+io.observe($("screen"));
+
+/* formulario */
+const form=$("form");
+let utm="directo";
+try{const q=new URLSearchParams(location.search);utm=q.get("utm_source")||q.get("ref")||(document.referrer?new URL(document.referrer).hostname:"directo");}catch(e){}
+try{const d=JSON.parse(localStorage.getItem("zippit_wl")||"null");if(d){for(const k of ["nombre","whatsapp","email","modelo"])if(d[k])$(k).value=d[k];}}catch(e){}
+
+const normPhone=v=>{let d=v.replace(/\D/g,"");if(d.startsWith("56"))d=d.slice(2);if(d.length===8)d="9"+d;return d.length===9&&d[0]==="9"?"+56 "+d[0]+" "+d.slice(1,5)+" "+d.slice(5):null};
+const setErr=(k,m)=>{$("e-"+k).textContent=m||""};
+const val=n=>{const r=form.querySelector(`input[name="${n}"]:checked`);return r?r.value:""};
+
+form.addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  ["nombre","whatsapp","email","tipo","presupuesto","cuando","ok"].forEach(k=>setErr(k));
+  const nombre=$("nombre").value.trim(),tel=normPhone($("whatsapp").value),email=$("email").value.trim();
+  let bad=false;
+  if(nombre.length<2){setErr("nombre","Cuéntanos tu nombre");bad=true}
+  if(!tel){setErr("whatsapp","Revisa tu número: +56 9 y 8 dígitos");bad=true}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setErr("email",email?"Revisa tu correo":"Déjanos tu correo");bad=true}
+  if(!val("tipo")){setErr("tipo","Elige un tipo de auto");bad=true}
+  if(!$("presupuesto").value){setErr("presupuesto","Elige un rango");bad=true}
+  if(!val("cuando")){setErr("cuando","Elige una opción");bad=true}
+  if(!$("ok").checked){setErr("ok","Necesitamos tu permiso para contactarte");bad=true}
+  if(bad){const f=form.querySelector(".err:not(:empty)");if(f)f.scrollIntoView({block:"center",behavior:"smooth"});return}
+  if($("empresa").value){showDone(nombre);return}
+  const data={email,nombre,whatsapp:tel,tipo:val("tipo"),anio:$("anio").value,modelo:$("modelo").value.trim(),presupuesto:$("presupuesto").value,pago:$("pago").value,partepago:val("partepago")||"Sin respuesta",cuando:val("cuando"),origen:utm};
+  try{localStorage.setItem("zippit_wl",JSON.stringify({nombre,whatsapp:$("whatsapp").value,email,modelo:data.modelo}))}catch(e){}
+  const b=$("go");b.disabled=true;b.textContent="Enviando…";
+  try{
+    const envios=[];
+    if(LAUNCHLIST_URL)envios.push(fetch(LAUNCHLIST_URL,{method:"POST",mode:"no-cors",headers:{"Accept":"application/json"},body:new URLSearchParams({...data,_channel:"html"})}));
+    if(SCRIPT_URL)envios.push(fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}));
+    await Promise.all(envios);
+    showDone(nombre);
+  }catch(e){
+    b.disabled=false;b.textContent="Súmame a la lista 🚀";
+    setErr("ok","No pudimos enviar tus datos. Revisa tu conexión e inténtalo de nuevo.");
+  }
+});
+
+function showDone(nombre){
+  form.style.display="none";$("done").style.display="block";
+  $("okt").textContent="¡Estás en la lista, "+nombre.split(" ")[0]+"!";
+  const link=location.origin&&location.origin!=="null"?location.origin+location.pathname:"";
+  $("wa").href="https://wa.me/?text="+encodeURIComponent("¿Vas a comprar un auto usado? 🚗 Zippit lo busca, cotiza y negocia por ti, gratis. Súmate a la lista de espera: "+link);
+  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("cp").textContent="¡Link copiado!"}catch(e){$("cp").textContent=link||"Copia el link de esta página"}};
+  $("done").scrollIntoView({block:"center",behavior:"smooth"});
+}
+}
+</script>
+</body>
+</html>
