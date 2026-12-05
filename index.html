@@ -274,11 +274,15 @@ details p{margin:0 0 18px;color:var(--mut)}
             <p class="wins">Ahora cuéntanos qué buscas y partimos con tu auto desde el día 1. Te toma 30 segundos.</p>
           </div>
           <div class="qbar" aria-hidden="true"><i id="qfill"></i></div>
-          <div class="qtop"><button class="back" id="back" type="button">← Volver</button><span id="qcount">1 de 4</span></div>
+          <div class="qtop"><button class="back" id="back" type="button">← Volver</button><span id="qcount">1 de 5</span></div>
           <div id="quiz">
             <div class="q on">
               <h2>¿Qué tipo de auto buscas? 🚗</h2>
               <div class="opts" data-name="tipo"><button type="button">🚙 SUV</button><button type="button">🚗 Sedán</button><button type="button">🚘 Hatchback</button><button type="button">🛻 Camioneta</button><button type="button">🤷 Aún no sé</button></div>
+            </div>
+            <div class="q">
+              <h2>¿Automático o manual? ⚙️</h2>
+              <div class="opts" data-name="transmision"><button type="button">🅰️ Automático</button><button type="button">🕹️ Manual</button><button type="button">🤷 Me da lo mismo</button></div>
             </div>
             <div class="q">
               <h2>¿Cuánto quieres gastar? 💸</h2>
@@ -294,8 +298,14 @@ details p{margin:0 0 18px;color:var(--mut)}
               <p class="sub">Tu región, para buscar autos cerca tuyo, y hasta 2 modelos que te gusten.</p>
               <div class="f">
                 <select id="regsel" aria-label="Elige tu región"><option value="">Elige tu región</option></select>
-                <div><label class="l" for="modelo">¿Qué marca y modelo te interesa?</label><input id="modelo" name="modelo" type="text" placeholder="Ej: Toyota RAV4" required><div class="err" id="e-modelo"></div></div>
-                <div><label class="l" for="modelo2">Segunda opción <span class="opt">(opcional)</span></label><input id="modelo2" name="modelo2" type="text" placeholder="Ej: Mazda CX-5"></div>
+                <div class="row2">
+                  <div><label class="l" for="modelo">Marca y modelo</label><input id="modelo" name="modelo" type="text" placeholder="Ej: Toyota RAV4" required><div class="err" id="e-modelo"></div></div>
+                  <div><label class="l" for="version">Versión <span class="opt">(opcional)</span></label><input id="version" name="version" type="text" placeholder="Ej: XLE Hybrid"></div>
+                </div>
+                <div class="row2">
+                  <div><label class="l" for="modelo2">2ª opción <span class="opt">(opcional)</span></label><input id="modelo2" name="modelo2" type="text" placeholder="Ej: Mazda CX-5"></div>
+                  <div><label class="l" for="version2">Versión <span class="opt">(opcional)</span></label><input id="version2" name="version2" type="text" placeholder="Ej: GT"></div>
+                </div>
                 <button class="btn" id="fin" type="button">Listo, terminar 🎯</button>
               </div>
             </div>
@@ -503,7 +513,7 @@ const normPhone=v=>{let d=v.replace(/\D/g,"");if(d.startsWith("56"))d=d.slice(2)
 const setErr=(k,m)=>{$("e-"+k).textContent=m||""};
 
 function payload(){
-  return {...base,tipo:ans.tipo||"Sin respuesta",presupuesto:ans.presupuesto||"Sin respuesta",cuando:ans.cuando||"Sin respuesta",region:$("regsel").value||"Sin respuesta",modelo:$("modelo").value.trim(),modelo2:$("modelo2").value.trim(),perfil:Object.keys(ans).length+($("regsel").value||$("modelo").value.trim()?1:0)+" de 4"};
+  return {...base,tipo:ans.tipo||"Sin respuesta",transmision:ans.transmision||"Sin respuesta",presupuesto:ans.presupuesto||"Sin respuesta",cuando:ans.cuando||"Sin respuesta",region:$("regsel").value||"Sin respuesta",modelo:$("modelo").value.trim(),version:$("version").value.trim(),modelo2:$("modelo2").value.trim(),version2:$("version2").value.trim(),perfil:Object.keys(ans).length+($("regsel").value||$("modelo").value.trim()?1:0)+" de 5"};
 }
 /* envía una sola vez: al terminar, al saltar o al cerrar la página */
 function sendOnce(beacon){
