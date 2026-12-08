@@ -18,6 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lista.zippit.cl/og.png">
 <meta name="theme-color" content="#FF5A00">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,6 +223,44 @@ details a{color:var(--ink);font-weight:500}
 .demo .nr b{justify-self:end;font:700 14px var(--sg);color:#fff;background:var(--or);border-radius:7px;padding:3px 9px}
 .demo .nhd{font-size:11px;color:#8F8882;white-space:nowrap}
 .demo .nhd span:nth-child(2){grid-column:2/4;text-align:right;color:var(--or);font-weight:600;font-size:12px}
+.steps .demo{height:auto;min-height:178px}
+.demo.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.demo .oc{background:#2C2A28;border-radius:10px;padding:10px 12px;color:#BDB6AF}
+.demo .oc .oh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#D9D2CB;white-space:nowrap}
+.demo .oc .op{font:700 20px var(--sg);color:#fff;margin:4px 0 6px;letter-spacing:-.02em}
+.demo .oc .op small{font:500 11px Inter;color:#8F8882}
+.demo .oc dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:3px 8px;margin:0;font-size:11.5px}
+.demo .oc dt{color:#8F8882}.demo .oc dd{margin:0;text-align:right;color:#D9D2CB}
+.demo .oc.pick{background:#fff;color:var(--ink);box-shadow:inset 0 3px 0 var(--or)}
+.demo .oc.pick .oh{color:var(--ink)}
+.demo .oc.pick .op{color:var(--ink)}
+.demo .oc.pick dt{color:var(--mut)}.demo .oc.pick dd{color:var(--ink);font-weight:600}
+.demo .oc.pick dd:nth-of-type(3){color:#1F8A3B}
+.demo .oc{position:relative}
+.demo .oc .ck{position:absolute;top:-9px;right:10px;font:600 11px var(--sg);color:#fff;background:var(--or);border-radius:999px;padding:3px 9px}
+.demo.cmp{padding-top:18px}
+.demo.cmp3{padding:12px 10px;justify-content:center}
+.demo .t3{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));font-size:12px;color:#BDB6AF;text-align:center}
+.demo .t3 span{padding:4px 4px;white-space:nowrap}
+.demo .t3 .l{text-align:left;color:#8F8882;padding-left:2px}
+.demo .t3 .h{font-weight:600;color:#D9D2CB}
+.demo .t3 .p{font:700 15px var(--sg);color:#fff}
+.demo .t3 .pickc{background:#fff;color:var(--ink);font-weight:600}
+.demo .t3 .h.pickc{border-radius:8px 8px 0 0;box-shadow:inset 0 3px 0 var(--or)}
+.demo .t3 .p.pickc{color:var(--ink);font-weight:700}
+.demo .t3 .last{border-radius:0 0 8px 8px}
+.demo .t3 .last b{font:600 11px var(--sg);color:#fff;background:var(--or);border-radius:999px;padding:2px 8px}
+.check{margin-top:56px;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:20px 28px;align-items:center;padding:28px 32px;border:1px solid #3A3633;border-radius:var(--r-lg)}
+.check .ch-n{display:block;color:#8F8882;font-size:12px;margin-top:8px}
+.why .note{color:var(--mut);font-size:12.5px;margin-top:14px}
+.check .ch-ic svg{width:44px;height:44px;display:block}
+.check h3{font-size:21px;font-weight:600}
+.check p{color:#BDB6AF;margin-top:6px;font-size:15.5px}
+.check .ch-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check .ch-l li{display:flex;align-items:center;gap:10px;color:#fff;font-weight:500}
+.check .ch-l svg{width:18px;height:18px;flex:none}
+.check + .goal{margin-top:20px}
+@media(max-width:900px){.check{grid-template-columns:auto minmax(0,1fr)}.check .ch-l{grid-column:1/-1}}
 /* slogan band */
 .band-sl{background:var(--or);padding:clamp(72px,9vw,120px) 0;text-align:center}
 .band-sl h2{font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:13em;margin:0 auto}
@@ -233,13 +275,14 @@ details a{color:var(--ink);font-weight:500}
   .stick.hide{opacity:0;transform:translateY(16px);pointer-events:none}
 }
 @media(max-width:480px){.row2,.opts.two{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:64px}.goal{padding:24px}}
+.nav .mark{width:52px;height:auto;display:block}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <nav class="nav" aria-label="Zippit"><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1A1A1A"></rect><polygon points="26,26 94,26 94,42 50,78 94,78 94,94 26,94 26,78 70,42 26,42" fill="#FFFFFF"></polygon><rect x="27.20" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 29.00 36.50)"></rect><rect x="32.80" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 34.60 31.50)"></rect><rect x="38.40" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 40.20 36.50)"></rect><rect x="44.00" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 45.80 31.50)"></rect><rect x="49.60" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 51.40 36.50)"></rect><rect x="55.20" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 57.00 31.50)"></rect><rect x="60.80" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 62.60 36.50)"></rect><rect x="66.40" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 68.20 31.50)"></rect><rect x="72.00" y="32.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 73.80 36.50)"></rect><rect x="77.60" y="27.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 79.40 31.50)"></rect><rect x="82.61" y="33.01" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 84.41 36.81)"></rect><rect x="81.44" y="40.43" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 83.24 44.23)"></rect><rect x="73.94" y="40.10" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 75.74 43.90)"></rect><rect x="72.77" y="47.52" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 74.57 51.32)"></rect><rect x="65.27" y="47.19" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 67.07 50.99)"></rect><rect x="64.10" y="54.61" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 65.90 58.41)"></rect><rect x="56.60" y="54.28" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 58.40 58.08)"></rect><rect x="55.43" y="61.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 57.23 65.50)"></rect><rect x="47.93" y="61.37" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 49.73 65.17)"></rect><rect x="46.76" y="68.78" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 48.56 72.58)"></rect><rect x="39.26" y="68.46" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 41.06 72.26)"></rect><rect x="38.09" y="75.87" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(140.7 39.89 79.67)"></rect><rect x="33.90" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 35.70 88.50)"></rect><rect x="39.50" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 41.30 83.50)"></rect><rect x="45.10" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 46.90 88.50)"></rect><rect x="50.70" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 52.50 83.50)"></rect><rect x="56.30" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 58.10 88.50)"></rect><rect x="61.90" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 63.70 83.50)"></rect><rect x="67.50" y="84.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 69.30 88.50)"></rect><rect x="73.10" y="79.70" width="3.6" height="7.6" rx="1.3" fill="#FF5A00" transform="rotate(0.0 74.90 83.50)"></rect><rect x="80" y="78.5" width="18" height="15" rx="4" fill="#1A1A1A"></rect><rect x="84.5" y="88" width="9" height="20" rx="4.5" fill="#1A1A1A"></rect><circle cx="89" cy="102" r="2.4" fill="#FF5A00"></circle></svg><span class="brand">zippit</span><span class="soon"><i></i>Muy pronto</span></nav>
+    <nav class="nav" aria-label="Zippit"><img class="mark" src="logo-zippit.png" width="52" height="45" alt=""><span class="brand">zippit</span><span class="soon"><i></i>Muy pronto</span></nav>
     <div class="hgrid">
       <div class="ht">
         <h1>¿Buscando un auto usado? <span>¿Y si las mejores ofertas llegaran solas?</span></h1>
@@ -336,7 +379,17 @@ details a{color:var(--ink);font-weight:500}
     <ol class="steps">
       <li><div class="demo" aria-hidden="true"><div class="inp">Toyota RAV4 2022<b>Pedir</b></div><div class="chips"><span>SUV</span><span>Automático</span><span>Hasta 60.000 km</span></div></div><h3>Cuéntanos qué auto usado quieres</h3><p>Marca, modelo, año, kilometraje y presupuesto. Lo haces una sola vez.</p></li>
       <li><div class="demo neg2" aria-hidden="true"><div class="nr nhd"><span></span><span>Negociado por Zippit</span></div><div class="nr"><span>Automotora A</span><s>$19,9</s><b>$18,7</b></div><div class="nr"><span>Automotora B</span><s>$19,9</s><b>$18,3</b></div><div class="nr"><span>Automotora C</span><s>$19,6</s><b>$18,5</b></div></div><h3>Zippit negocia por ti</h3><p>Con nuestro motor de negociación, Zippit negocia con las automotoras de la red para conseguirte la mejor oferta. Estamos sumando automotoras en todo Chile.</p></li>
-      <li><div class="demo" aria-hidden="true"><div class="mini"><span>Automotora A · 42.000 km</span><b>$18,7</b></div><div class="mini win"><span>Automotora B · 41.000 km</span><b>$18,3</b></div></div><h3>Tú eliges la mejor oferta</h3><p>Comparas las ofertas lado a lado: precio, kilometraje, garantía y ubicación. Tú decides cuál te conviene, sin compromiso.</p></li>
+      <li><div class="demo cmp3" aria-hidden="true">
+        <div class="t3">
+          <span></span><span class="h">Autom. A</span><span class="h pickc">Autom. B</span><span class="h">Autom. C</span>
+          <span class="l">Precio</span><span class="p">$18,7</span><span class="p pickc">$18,3</span><span class="p">$18,5</span>
+          <span class="l">Km</span><span>42.000</span><span class="pickc">41.000</span><span>39.000</span>
+          <span class="l">Garantía</span><span>6 meses</span><span class="pickc">6 meses</span><span>3 meses</span>
+          <span class="l">Está a</span><span>80 km</span><span class="pickc">12 km</span><span>5 km</span>
+          <span></span><span></span><span class="pickc last"><b>✓ Elegida</b></span><span></span>
+        </div>
+      </div>
+      <h3>Tú eliges la mejor oferta</h3><p>Comparas las ofertas lado a lado: precio, kilometraje, garantía y ubicación. Tú decides cuál te conviene, sin compromiso.</p></li>
     </ol>
     <div class="goal">
       <div><strong>5% a 10%</strong><span>Nuestra meta: conseguirte ese descuento bajo el precio publicado.*</span><small>*Meta de Zippit, no es una promesa de precio. La actualizaremos con los resultados de nuestros primeros deals.</small></div>
@@ -355,7 +408,7 @@ details a{color:var(--ink);font-weight:500}
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="#A39B93" stroke-width="2" stroke-linecap="round"/></svg>Visitas 2 o 3 automotoras y ves solo una parte del mercado</li>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="#A39B93" stroke-width="2" stroke-linecap="round"/></svg>Cotizas una por una, por teléfono o en persona</li>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="#A39B93" stroke-width="2" stroke-linecap="round"/></svg>Negocias tú, sin saber si es buen precio</li>
-          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="#A39B93" stroke-width="2" stroke-linecap="round"/></svg>Pierdes semanas comparando</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="#A39B93" stroke-width="2" stroke-linecap="round"/></svg>No conoces bien la historia del auto</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="#A39B93" stroke-width="2" stroke-linecap="round"/></svg>Pierdes semanas comparando</li>
         </ul>
       </div>
       <div class="col us">
@@ -364,10 +417,11 @@ details a{color:var(--ink);font-weight:500}
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF5A00"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu pedido llega a una red de automotoras</li>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF5A00"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zippit negocia por ti con su motor de negociación</li>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF5A00"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Recibes las mejores ofertas sin llamar a nadie</li>
-          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF5A00"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Comparas y eliges la que más te conviene. Gratis</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF5A00"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Revisamos el historial de cada auto antes de mostrártelo*</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF5A00"/><path d="M5.5 10.3l3 3 6-6.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Comparas y eliges la que más te conviene. Gratis</li>
         </ul>
       </div>
     </div>
+    <p class="note">*Revisamos el historial y los registros del auto; no corresponde a una revisión mecánica pre-compra. Si la necesitas, te la coordinamos con talleres en convenio a un precio preferencial.</p>
     <div class="cta-row"><a class="btn dark" href="#lista">Asegurar mi lugar</a></div>
   </div>
 </section>
@@ -387,6 +441,7 @@ details a{color:var(--ink);font-weight:500}
       <details><summary>¿Cuánto me cuesta?</summary><p>Nada. Es gratis para ti. Zippit trabaja con las automotoras de la red, así que tú no pagas nada, ni ahora ni cuando compres.</p></details>
       <details><summary>¿Ustedes venden autos?</summary><p>No. Negociamos por ti con las automotoras para conseguirte la mejor oferta. La compra la haces directamente con la automotora que elijas.</p></details>
       <details><summary>¿Dónde funciona?</summary><p>En todo Chile, con las automotoras que participan en Zippit. Estamos sumando automotoras a la red: inscríbete y te avisamos apenas partamos.</p></details>
+      <details><summary>¿Revisan el historial del auto?</summary><p>Sí. Antes de mostrarte una oferta, revisamos el historial del auto: kilometraje, papeles y que no tenga problemas pendientes. Esto no corresponde a una revisión mecánica pre-compra, pero si la quieres, te la coordinamos con talleres en convenio a un precio preferencial.</p></details>
       <details><summary>¿Tengo que comprar sí o sí?</summary><p>No. Ves las ofertas y tú decides.</p></details>
       <details><summary>¿Qué hacen con mis datos?</summary><p>Los usamos solo para contactarte y ayudarte con tu compra. Revisa nuestra <a href="privacidad.html">política de privacidad</a>.</p></details>
     </div>
