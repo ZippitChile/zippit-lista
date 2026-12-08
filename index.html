@@ -276,6 +276,27 @@ details a{color:var(--ink);font-weight:500}
 }
 @media(max-width:480px){.row2,.opts.two{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:64px}.goal{padding:24px}}
 .nav .mark{width:52px;height:auto;display:block}
+.rl2{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 0}
+.opts.duo{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:8px}
+.opts.duo button{min-height:46px;font-size:14px;padding:0 12px}
+.opts.duo button::after{width:16px;height:16px}
+.opts button span small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px}
+.opts button span{display:block;line-height:1.25;padding:8px 0}
+.trust{list-style:none;padding:0;margin:4px 0 14px;display:grid;gap:6px}
+.trust li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.trust li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:#1F8A3B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.opts.pills{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts.pills button{min-height:0;padding:9px 14px;border-radius:999px;font-size:14px}
+.opts.pills button::after{display:none}
+.opts.pills button.sel{background:var(--or);border-color:var(--or);color:#fff}
+.skip2{display:block;margin:18px 0 0 auto;background:none;border:0;color:var(--ink);font:600 15px var(--sg);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.more{display:block;margin-top:16px;background:none;border:0;padding:0;color:#E24F00;font:500 14px Inter;cursor:pointer}
+.extra{display:none;gap:14px;margin-top:12px}.extra.on{display:grid}
+#seguir{margin-top:20px}
+.dd{width:100%;min-height:48px;padding:0 40px 0 14px;font:16px Inter,sans-serif;color:#1A1A1A;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%231A1A1A' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid #DDD4CB;border-radius:10px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.dd:focus{outline:none;border-color:#FF5A00;box-shadow:0 0 0 3px rgba(255,90,0,.18)}
+.otra{display:none}.otra.on{display:block}
+#anio-otro{margin-top:10px;max-width:260px}
 </style>
 </head>
 <body>
@@ -306,45 +327,52 @@ details a{color:var(--ink);font-weight:500}
         <div id="quizwrap">
           <h2 id="ft">Súmate a la lista de espera</h2>
           <p class="sub">Cuéntanos qué auto buscas. Toma 1 minuto y los primeros de la lista reciben ofertas antes.</p>
-          <div class="prog"><button class="back" id="back" type="button">Volver</button><div class="qbar" aria-hidden="true"><i id="qfill"></i></div><span id="qcount">1 de 6</span></div>
+          <div class="prog"><button class="back" id="back" type="button">Volver</button><div class="qbar" aria-hidden="true"><i id="qfill"></i></div><span id="qcount" hidden></span></div>
           <div id="quiz">
             <div class="q on">
               <h3>¿Qué tipo de auto buscas?</h3>
-              <div class="opts two" data-name="tipo"><button type="button">SUV</button><button type="button">Sedán</button><button type="button">Hatchback</button><button type="button">Camioneta</button><button type="button">Aún no sé</button></div>
+              <div class="opts two" data-name="tipo"><button type="button" data-v="SUV"><span>SUV<small>Alto y espacioso</small></span></button><button type="button" data-v="Sedán"><span>Sedán<small>Con maleta atrás</small></span></button><button type="button" data-v="Hatchback"><span>Hatchback<small>Compacto, con portón atrás</small></span></button><button type="button" data-v="Camioneta"><span>Camioneta<small>Con caja de carga</small></span></button><button type="button" data-v="Aún no sé"><span>Aún no sé<small>Muéstrame opciones</small></span></button></div>
             </div>
             <div class="q">
-              <h3>¿Automático o manual?</h3>
-              <div class="opts" data-name="transmision"><button type="button">Automático</button><button type="button">Manual</button><button type="button">Me da lo mismo</button></div>
+              <h3>¿Cómo lo quieres?</h3>
+              <span class="rl2">Transmisión</span>
+              <div class="opts pills duo" data-name="transmision"><button type="button">Automático</button><button type="button">Manual</button><button type="button">Me da lo mismo</button></div>
+              <span class="rl2">Año</span>
+              <div class="opts pills duo" data-name="anio"><button type="button">2024 a 2027</button><button type="button">2020 a 2023</button><button type="button">2017 a 2019</button><button type="button">Anterior a 2017</button><button type="button" data-other>Año específico</button><button type="button">Me da lo mismo</button></div>
+              <div class="otra" id="anio-otro"><input id="anio-esp" type="text" inputmode="numeric" maxlength="4" placeholder="Escribe el año, ej: 2021" aria-label="Año específico"><div class="err" id="e-anio"></div></div>
+              <span class="rl2">Kilometraje</span>
+              <div class="opts pills duo" data-name="kilometraje"><button type="button">Hasta 15.000 km</button><button type="button">Hasta 30.000 km</button><button type="button">Hasta 60.000 km</button><button type="button">Hasta 100.000 km</button><button type="button">Me da lo mismo</button></div>
+              <button class="skip2" id="seg2" type="button">Seguir</button>
             </div>
             <div class="q">
-              <h3>¿Cuánto quieres gastar?</h3>
-              <p class="hint">Aproximado, para no mostrarte autos fuera de tu rango.</p>
-              <div class="opts two" data-name="presupuesto"><button type="button">Hasta $8 millones</button><button type="button">$8 a $12 millones</button><button type="button">$12 a $16 millones</button><button type="button">$16 a $20 millones</button><button type="button">Más de $20 millones</button><button type="button">Prefiero no decir</button></div>
-            </div>
-            <div class="q">
-              <h3>¿Cuándo lo necesitas?</h3>
-              <div class="opts" data-name="cuando"><button type="button">Este mes</button><button type="button">En 1 a 3 meses</button><button type="button">En más de 3 meses</button><button type="button">Solo estoy cotizando</button></div>
-            </div>
-            <div class="q">
-              <h3>¿Qué auto exactamente?</h3>
-              <p class="hint">Hasta 2 modelos. Mientras más claro, mejores ofertas.</p>
+              <h3>¿Qué auto buscas exactamente?</h3>
               <div class="f">
                 <div class="row2">
-                  <div><label class="l" for="modelo">Marca y modelo</label><input id="modelo" name="modelo" type="text" placeholder="Ej: Toyota RAV4" required><div class="err" id="e-modelo"></div></div>
-                  <div><label class="l" for="version">Versión <span class="opt">(opcional)</span></label><input id="version" name="version" type="text" placeholder="Ej: XLE Hybrid"></div>
+                  <div><label class="l" for="marca">Marca</label><select id="marca" class="dd"><option value="">Elige la marca</option><option>Alfa Romeo</option><option>Audi</option><option>BAIC</option><option>BMW</option><option>Brilliance</option><option>BYD</option><option>Changan</option><option>Changhe</option><option>Chery</option><option>Chevrolet</option><option>Chrysler</option><option>Citroën</option><option>Cupra</option><option>Daewoo</option><option>Daihatsu</option><option>DFSK</option><option>Dodge</option><option>Dongfeng</option><option>DS</option><option>Exeed</option><option>FAW</option><option>Fiat</option><option>Ford</option><option>Foton</option><option>GAC</option><option>Geely</option><option>Great Wall</option><option>Hafei</option><option>Haima</option><option>Haval</option><option>Honda</option><option>Hyundai</option><option>Infiniti</option><option>JAC</option><option>Jaguar</option><option>Jeep</option><option>Jetour</option><option>JMC</option><option>Kaiyi</option><option>Karry</option><option>KGM</option><option>Kia</option><option>Lada</option><option>Land Rover</option><option>Leapmotor</option><option>Lexus</option><option>Lifan</option><option>Lynk & Co</option><option>Mahindra</option><option>Maxus</option><option>Mazda</option><option>Mercedes-Benz</option><option>MG</option><option>Mini</option><option>Mitsubishi</option><option>Nissan</option><option>Omoda</option><option>Opel</option><option>Peugeot</option><option>Porsche</option><option>Proton</option><option>RAM</option><option>Renault</option><option>Samsung</option><option>Seat</option><option>Skoda</option><option>Smart</option><option>Soueast</option><option>SsangYong</option><option>Subaru</option><option>Suzuki</option><option>SWM</option><option>Tata</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option><option>Zeekr</option><option>Zotye</option><option>ZX Auto</option><option value="__otra">Otra marca</option></select></div>
+                  <div><label class="l" for="modelo">Modelo</label><input id="modelo" name="modelo" type="text" placeholder="Ej: RAV4" autocomplete="off" required></div>
                 </div>
+                <div class="otra" id="otra"><label class="l" for="marca-otra">¿Qué marca?</label><input id="marca-otra" type="text" placeholder="Escribe la marca"></div>
+                <div class="err" id="e-modelo"></div>
+                <div><label class="l" for="version">Versión <span class="opt">(opcional)</span></label><input id="version" name="version" type="text" placeholder="Ej: XLE Hybrid, GT, 2.0 4x4"></div>
+              </div>
+              <span class="rl2">Presupuesto aproximado</span>
+              <div class="opts pills stay" data-name="presupuesto"><button type="button">Hasta $8 millones</button><button type="button">$8 a $12 millones</button><button type="button">$12 a $16 millones</button><button type="button">$16 a $20 millones</button><button type="button">Más de $20 millones</button></div>
+              <span class="rl2">¿Para cuándo?</span>
+              <div class="opts pills stay" data-name="cuando"><button type="button">Ahora</button><button type="button">En 2 semanas</button><button type="button">En 1 mes</button><button type="button">En 3 meses</button><button type="button">En más de 3 meses</button></div>
+              <button class="more" id="more" type="button">+ Agregar segunda opción de auto</button>
+              <div class="extra" id="extra">
                 <div class="row2">
-                  <div><label class="l" for="modelo2">2ª opción <span class="opt">(opcional)</span></label><input id="modelo2" name="modelo2" type="text" placeholder="Ej: Mazda CX-5"></div>
+                  <div><label class="l" for="modelo2">Segunda opción <span class="opt">(marca y modelo)</span></label><input id="modelo2" name="modelo2" type="text" placeholder="Ej: Mazda CX-5"></div>
                   <div><label class="l" for="version2">Versión <span class="opt">(opcional)</span></label><input id="version2" name="version2" type="text" placeholder="Ej: GT"></div>
                 </div>
-                <div><label class="l" for="comuna">Comuna o ciudad <span class="opt">(opcional)</span></label><input id="comuna" name="comuna" type="text" placeholder="Ej: Ñuñoa, Viña del Mar, Temuco" autocomplete="address-level2"></div>
-                <button class="btn full" id="seguir" type="button">Seguir</button>
+                <input id="comuna" type="hidden" value="">
               </div>
+              <button class="btn full" id="seguir" type="button">Ver mi búsqueda</button>
             </div>
             <div class="q">
               <h3>Último paso: ¿dónde te avisamos?</h3>
-              <p class="hint">Te escribimos cuando lleguen tus ofertas.</p>
               <p class="summary" id="summary"></p>
+              <ul class="trust"><li>Es gratis, hoy y cuando compres</li><li>Te escribimos solo cuando lleguen tus ofertas</li><li>Puedes pedir que borremos tus datos cuando quieras</li></ul>
               <form id="form" class="f" novalidate>
                 <div><label class="l" for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej: Camila" required><div class="err" id="e-nombre"></div></div>
                 <div><label class="l" for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><div class="err" id="e-whatsapp"></div></div>
@@ -352,7 +380,7 @@ details a{color:var(--ink);font-weight:500}
                 <div class="hp" aria-hidden="true"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></div>
                 <label class="consent"><input id="ok" type="checkbox" required><span>Tengo 18 años o más y acepto que Zippit me contacte por WhatsApp o correo para ayudarme a comprar mi auto. No compartimos tus datos sin tu permiso. <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
                 <div class="err" id="e-ok"></div>
-                <button class="btn full" id="go" type="submit">Asegurar mi lugar</button>
+                <button class="btn full" id="go" type="submit">Guardar mi búsqueda</button>
                 <p class="fine">Gratis y sin compromiso de compra.</p>
               </form>
             </div>
@@ -392,7 +420,7 @@ details a{color:var(--ink);font-weight:500}
       <h3>Tú eliges la mejor oferta</h3><p>Comparas las ofertas lado a lado: precio, kilometraje, garantía y ubicación. Tú decides cuál te conviene, sin compromiso.</p></li>
     </ol>
     <div class="goal">
-      <div><strong>5% a 10%</strong><span>Nuestra meta: conseguirte ese descuento bajo el precio publicado.*</span><small>*Meta de Zippit, no es una promesa de precio. La actualizaremos con los resultados de nuestros primeros deals.</small></div>
+      <div><strong>5% a 10%</strong><span>Nuestra meta: que pagues entre 5% y 10% menos que el precio de mercado.*</span><small>*Precio de mercado: promedio de avisos de autos similares en modelo, año y kilometraje. Es una meta de Zippit, no una promesa de precio.</small></div>
       <a class="btn" href="#lista">Súmate gratis</a>
     </div>
   </div>
@@ -506,8 +534,11 @@ try{const d=JSON.parse(localStorage.getItem("zippit_wl")||"null");if(d){for(cons
 const normPhone=v=>{let d=v.replace(/\D/g,"");if(d.startsWith("56"))d=d.slice(2);if(d.length===8)d="9"+d;return d.length===9&&d[0]==="9"?"+56 "+d[0]+" "+d.slice(1,5)+" "+d.slice(5):null};
 const setErr=(k,m)=>{$("e-"+k).textContent=m||""};
 
+const marcaVal=()=>$("marca").value==="__otra"?$("marca-otra").value.trim():$("marca").value;
+const autoVal=()=>[marcaVal(),$("modelo").value.trim()].filter(Boolean).join(" ");
+$("marca").addEventListener("change",()=>{setErr("modelo");const o=$("marca").value==="__otra";$("otra").classList.toggle("on",o);if(o)$("marca-otra").focus();else if($("marca").value)$("modelo").focus()});
 function payload(){
-  return {...base,tipo:ans.tipo||"Sin respuesta",transmision:ans.transmision||"Sin respuesta",presupuesto:ans.presupuesto||"Sin respuesta",cuando:ans.cuando||"Sin respuesta",comuna:$("comuna").value.trim(),modelo:$("modelo").value.trim(),version:$("version").value.trim(),modelo2:$("modelo2").value.trim(),version2:$("version2").value.trim(),perfil:Object.keys(ans).length+($("modelo").value.trim()?1:0)+" de 5"};
+  return {...base,tipo:ans.tipo||"Sin respuesta",transmision:ans.transmision||"Sin respuesta",presupuesto:ans.presupuesto||"Sin respuesta",cuando:ans.cuando||"Sin respuesta",anio:ans.anio||"Sin respuesta",kilometraje:ans.kilometraje||"Sin respuesta",comuna:$("comuna").value.trim(),modelo:autoVal(),marca:marcaVal(),version:$("version").value.trim(),modelo2:$("modelo2").value.trim(),version2:$("version2").value.trim(),perfil:Object.keys(ans).length+($("modelo").value.trim()?1:0)+" de 7"};
 }
 /* envía una sola vez, cuando la persona deja sus datos */
 function sendOnce(){
@@ -519,7 +550,7 @@ function sendOnce(){
 }
 
 /* embudo: cada paso del formulario se registra como una "página" en Vercel Analytics (sin datos personales) */
-const PASOS=["/form-1-tipo","/form-2-transmision","/form-3-presupuesto","/form-4-cuando","/form-5-modelo","/form-6-datos"];
+const PASOS=["/form-1-tipo","/form-2-como","/form-3-modelo","/form-4-datos"];
 const vistos=new Set();
 function paso(path){if(vistos.has(path))return;vistos.add(path);try{window.va("pageview",{route:path,path:path})}catch(e){}}
 let empezo=false;
@@ -536,19 +567,33 @@ document.querySelectorAll(".opts").forEach(g=>{
   g.addEventListener("click",e=>{
     const btn=e.target.closest("button");if(!btn)return;
     g.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));btn.classList.add("sel");
-    ans[g.dataset.name]=clean(btn.textContent);
+    ans[g.dataset.name]=btn.dataset.v||clean(btn.textContent);
+    if(g.dataset.name==="anio"){const esp=btn.hasAttribute("data-other");$("anio-otro").classList.toggle("on",esp);setErr("anio");
+      if(esp){delete ans.anio;$("anio-esp").focus();return}}
+    if(g.classList.contains("stay"))return;
+    if(g.classList.contains("duo")){const gs=[...qs[cur].querySelectorAll(".opts.duo")];if(!gs.every(x=>ans[x.dataset.name]))return}
     setTimeout(()=>go(cur+1),220);
   });
 });
 $("back").addEventListener("click",()=>{if(cur>0)go(cur-1)});
+function anioOk(){if(!$("anio-otro").classList.contains("on"))return true;
+  const v=$("anio-esp").value.replace(/\D/g,""),y=+v,max=new Date().getFullYear()+1;
+  if(v.length!==4||y<1990||y>max){setErr("anio","Escribe un año entre 1990 y "+max);$("anio-esp").focus();return false}
+  setErr("anio");ans.anio="Año "+v;return true}
+$("seg2").addEventListener("click",()=>{if(anioOk())go(cur+1)});
+$("anio-esp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(anioOk())go(cur+1)}});
+$("anio-esp").addEventListener("input",()=>setErr("anio"));
+$("more").addEventListener("click",()=>{$("extra").classList.add("on");$("more").remove()});
 $("modelo").addEventListener("input",()=>setErr("modelo"));
 $("seguir").addEventListener("click",()=>{
   setErr("modelo");
-  const m=$("modelo").value.trim();
-  if(m.length<2){setErr("modelo","Cuéntanos al menos un modelo (ej: Toyota RAV4)");$("modelo").focus();return}
+  const mar=marcaVal(),mo=$("modelo").value.trim();
+  if(!mar){setErr("modelo","Elige la marca");($("marca").value==="__otra"?$("marca-otra"):$("marca")).focus();return}
+  if(!mo){setErr("modelo","Escribe el modelo");$("modelo").focus();return}
+  const m=autoVal();
   const partes=[m+($("version").value.trim()?" "+$("version").value.trim():"")];
   if($("modelo2").value.trim())partes.push($("modelo2").value.trim());
-  const extra=[ans.tipo,ans.transmision].filter(x=>x&&!/no sé|lo mismo/i.test(x));
+  const extra=[ans.tipo,ans.transmision,ans.anio,ans.kilometraje].filter(x=>x&&!/no sé|lo mismo/i.test(x));
   $("summary").textContent="Buscamos para ti: "+partes.join(" o ")+(extra.length?" · "+extra.join(" · "):"");
   go(cur+1);
   $("lista").scrollIntoView({block:"start",behavior:"smooth"});
@@ -572,7 +617,7 @@ form.addEventListener("submit",async ev=>{
 });
 
 function showDone(nombre){
-  paso("/form-7-listo");
+  paso("/form-5-listo");
   stick.remove();
   $("quizwrap").style.display="none";$("done").style.display="block";
   $("okt").textContent="¡Estás en la lista, "+nombre.split(" ")[0]+"!";
